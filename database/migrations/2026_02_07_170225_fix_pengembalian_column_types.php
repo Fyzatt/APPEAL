@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        // First, delete all data from pengembalian to avoid conflict
+        DB::table('pengembalian')->delete();
+        
+        Schema::table('pengembalian', function (Blueprint $table) {
+            // Change terlambat from ENUM to INTEGER
+            $table->integer('terlambat')->default(0)->change();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('pengembalian', function (Blueprint $table) {
+            $table->enum('terlambat', ['iya', 'tidak'])->default('tidak')->change();
+        });
+    }
+};
